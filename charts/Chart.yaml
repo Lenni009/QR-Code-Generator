@@ -1,0 +1,8 @@
+apiVersion: v2
+name: qr-code-generator
+description: The Helm chart for the qr-code-generator
+version: 0.0.1
+appVersion: "0.0.1"
+
+type: application
+

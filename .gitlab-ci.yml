@@ -1,0 +1,2 @@
+include:
+  - local: 'charts/ci-build-deploy.yml'
