@@ -20,7 +20,7 @@ RUN npm run build
 
 # production stage
 # https://hub.docker.com/r/bitnami/nginx -> always runs as non-root user
-FROM docker.io/bitnamisecure/nginx:latest AS prod
+FROM docker.io/bitnami/nginx:latest AS prod
 
 # Copy built files from the build stage
 COPY --from=build /app/dist /app
