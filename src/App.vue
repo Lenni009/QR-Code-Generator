@@ -83,12 +83,15 @@ async function updateDimensions(e: Event) {
           <span>Hintergrund transparent</span>
         </label>
 
-        <input
-          v-model="backgroundColor"
-          :disabled="isTransparent"
-          id="background"
-          type="color"
-        />
+        <!-- this div is necessary, otherwise the input would overflow -->
+        <div>
+          <input
+            v-model="backgroundColor"
+            :disabled="isTransparent"
+            id="background"
+            type="color"
+          />
+        </div>
 
         <label>
           <span>Vordergrund</span>
