@@ -51,104 +51,108 @@ async function updateDimensions(e: Event) {
 
   <main class="generator">
     <div class="input">
-      <details
-        class="contrast outline"
-        name="qrcode"
-        role="button"
-      >
-        <summary>Inhalt</summary>
-        <label>
-          <span>URL</span>
-          <input
-            v-model="inputText"
-            type="text"
-          />
-        </label>
-      </details>
+      <article>
+        <details
+          class="contrast outline"
+          name="qrcode"
+          role="button"
+        >
+          <summary>Inhalt</summary>
+          <label>
+            <span>URL</span>
+            <input
+              v-model="inputText"
+              type="text"
+            />
+          </label>
+        </details>
 
-      <details
-        class="contrast outline"
-        name="qrcode"
-        role="button"
-      >
-        <summary>Farben</summary>
-        <label for="background"> Hintergrund</label>
+        <details
+          class="contrast outline"
+          name="qrcode"
+          role="button"
+        >
+          <summary>Farben</summary>
+          <label for="background"> Hintergrund</label>
 
-        <label>
-          <input
-            v-model="isTransparent"
-            role="switch"
-            type="checkbox"
-          />
-          <span>Hintergrund transparent</span>
-        </label>
+          <label>
+            <input
+              v-model="isTransparent"
+              role="switch"
+              type="checkbox"
+            />
+            <span>Hintergrund transparent</span>
+          </label>
 
-        <!-- this div is necessary, otherwise the input would overflow -->
-        <div>
-          <input
-            v-model="backgroundColor"
-            :disabled="isTransparent"
-            id="background"
-            type="color"
-          />
-        </div>
+          <!-- this div is necessary, otherwise the input would overflow -->
+          <div>
+            <input
+              v-model="backgroundColor"
+              :disabled="isTransparent"
+              id="background"
+              type="color"
+            />
+          </div>
 
-        <label>
-          <span>Vordergrund</span>
-          <input
-            v-model="foregroundColor"
-            type="color"
-          />
-        </label>
-      </details>
+          <label>
+            <span>Vordergrund</span>
+            <input
+              v-model="foregroundColor"
+              type="color"
+            />
+          </label>
+        </details>
 
-      <details
-        class="contrast outline"
-        name="qrcode"
-        role="button"
-      >
-        <summary>Design</summary>
-        <label>
-          <span>Größe</span>
-          <input
-            v-model="scale"
-            max="30"
-            min="1"
-            type="range"
-          />
-        </label>
+        <details
+          class="contrast outline"
+          name="qrcode"
+          role="button"
+        >
+          <summary>Design</summary>
+          <label>
+            <span>Größe</span>
+            <input
+              v-model="scale"
+              max="30"
+              min="1"
+              type="range"
+            />
+          </label>
 
-        <label>
-          <span>Margin</span>
-          <input
-            v-model="margin"
-            max="10"
-            min="0"
-            type="range"
-          />
-        </label>
-      </details>
+          <label>
+            <span>Margin</span>
+            <input
+              v-model="margin"
+              max="10"
+              min="0"
+              type="range"
+            />
+          </label>
+        </details>
+      </article>
     </div>
 
     <div class="output">
-      <template v-if="qrcodeDebounced">
-        <a
-          :href="qrcodeDebounced"
-          class="download-btn"
-          role="button"
-          download
-          >Download</a
-        >
+      <article>
+        <template v-if="qrcodeDebounced">
+          <a
+            :href="qrcodeDebounced"
+            class="download-btn"
+            role="button"
+            download
+            >Download</a
+          >
 
-        <!-- basically copied from the VueUse demo -->
-        <img
-          :src="qrcodeDebounced"
-          alt="QR-Code"
-          class="qr-code"
-          @load="updateDimensions"
-        />
-        <p class="dimensions">{{ dimensions.width }} x {{ dimensions.height }}</p>
-      </template>
+          <!-- basically copied from the VueUse demo -->
+          <img
+            :src="qrcodeDebounced"
+            alt="QR-Code"
+            class="qr-code"
+            @load="updateDimensions"
+          />
+          <p class="dimensions">{{ dimensions.width }} x {{ dimensions.height }}</p>
+        </template>
+      </article>
     </div>
   </main>
 
