@@ -10,6 +10,10 @@ const foregroundColor = ref('#000000');
 const isTransparent = ref(false);
 const margin = ref(2);
 const scale = ref(4);
+const dimensions = reactive({
+  width: 0,
+  height: 0,
+});
 
 const qrcode = ref('');
 const qrcodeDebounced = refDebounced(qrcode, 10); // slightly debounced to avoid screen flashes when selecting colour
@@ -27,6 +31,17 @@ const options: QRCodeToDataURLOptions = reactive({
 
 // this is kinda cursed, but it wouldn't work otherwise
 watchEffect(() => syncRefs(useQRCode(inputText, options), qrcode));
+
+async function updateDimensions(e: Event) {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement)) return;
+
+  const imageBitmap = await createImageBitmap(img);
+  const { width, height } = imageBitmap;
+
+  dimensions.width = width;
+  dimensions.height = height;
+}
 </script>
 
 <template>
@@ -36,64 +51,87 @@ watchEffect(() => syncRefs(useQRCode(inputText, options), qrcode));
 
   <main class="generator">
     <div class="input">
-      <label>
-        <span>Inhalt</span>
-        <input
-          v-model="inputText"
-          type="text"
-        />
-      </label>
+      <details
+        class="contrast outline"
+        name="qrcode"
+        role="button"
+      >
+        <summary>Inhalt</summary>
+        <label>
+          <span>URL</span>
+          <input
+            v-model="inputText"
+            type="text"
+          />
+        </label>
+      </details>
 
-      <label>
-        <span>Hintergrund</span>
+      <details
+        class="contrast outline"
+        name="qrcode"
+        role="button"
+      >
+        <summary>Farben</summary>
+        <label for="background"> Hintergrund</label>
+
+        <label>
+          <input
+            v-model="isTransparent"
+            role="switch"
+            type="checkbox"
+          />
+          <span>Hintergrund transparent</span>
+        </label>
+
         <input
           v-model="backgroundColor"
-          type="color"
           :disabled="isTransparent"
-        />
-      </label>
-
-      <label>
-        <input
-          v-model="isTransparent"
-          type="checkbox"
-        />
-        <span>Hintergrund transparent</span>
-      </label>
-
-      <label>
-        <span>Vordergrund</span>
-        <input
-          v-model="foregroundColor"
+          id="background"
           type="color"
         />
-      </label>
 
-      <label>
-        <span>Größe</span>
-        <input
-          v-model="scale"
-          max="20"
-          min="1"
-          type="range"
-        />
-      </label>
+        <label>
+          <span>Vordergrund</span>
+          <input
+            v-model="foregroundColor"
+            type="color"
+          />
+        </label>
+      </details>
 
-      <label>
-        <span>Margin</span>
-        <input
-          v-model="margin"
-          max="10"
-          min="0"
-          type="range"
-        />
-      </label>
+      <details
+        class="contrast outline"
+        name="qrcode"
+        role="button"
+      >
+        <summary>Design</summary>
+        <label>
+          <span>Größe</span>
+          <input
+            v-model="scale"
+            max="30"
+            min="1"
+            type="range"
+          />
+        </label>
+
+        <label>
+          <span>Margin</span>
+          <input
+            v-model="margin"
+            max="10"
+            min="0"
+            type="range"
+          />
+        </label>
+      </details>
     </div>
 
     <div class="output">
       <template v-if="qrcodeDebounced">
         <a
           :href="qrcodeDebounced"
+          class="download-btn"
           role="button"
           download
           >Download</a
@@ -104,7 +142,9 @@ watchEffect(() => syncRefs(useQRCode(inputText, options), qrcode));
           :src="qrcodeDebounced"
           alt="QR-Code"
           class="qr-code"
+          @load="updateDimensions"
         />
+        <p class="dimensions">{{ dimensions.width }} x {{ dimensions.height }}</p>
       </template>
     </div>
   </main>
@@ -120,6 +160,14 @@ header {
   margin-block: 1rem;
 }
 
+details {
+  text-align: left;
+
+  & > *:not(summary) {
+    margin-inline-start: 1rem;
+  }
+}
+
 .generator {
   display: flex;
   gap: 1rem;
@@ -131,11 +179,21 @@ header {
 
 .qr-code {
   display: block;
-  margin-block-start: 1rem;
-  margin-block-end: 5rem;
+  margin-block: 1rem;
+  margin-inline: auto;
+  image-rendering: crisp-edges;
+}
+
+.download-btn {
+  display: block;
+}
+
+.dimensions {
+  text-align: center;
 }
 
 .footer {
   text-align: center;
+  margin-block-end: 5rem;
 }
 </style>
