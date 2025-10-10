@@ -173,10 +173,12 @@ details {
 
 .generator {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 
   & > * {
     flex: 1;
+    min-width: 200px;
   }
 }
 
