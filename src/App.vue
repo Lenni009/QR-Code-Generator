@@ -30,7 +30,7 @@ const options: QRCodeToDataURLOptions = reactive({
 });
 
 // this is kinda cursed, but it wouldn't work otherwise
-watchEffect(() => syncRefs(useQRCode(inputText, options), qrcode));
+watchEffect(() => syncRefs(useQRCode(inputText, options), qrcode)); // this seems to cause a performance issue when triggered many times
 
 async function updateDimensions(e: Event) {
   const img = e.target;
