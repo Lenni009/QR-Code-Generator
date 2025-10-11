@@ -41,6 +41,8 @@ async function updateDimensions(e: Event) {
 
   dimensions.width = width;
   dimensions.height = height;
+
+  imageBitmap.close();
 }
 </script>
 
