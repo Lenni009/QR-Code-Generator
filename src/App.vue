@@ -58,6 +58,7 @@ async function updateDimensions(e: Event) {
           class="contrast outline"
           name="qrcode"
           role="button"
+          open
         >
           <summary>Inhalt</summary>
           <label>
