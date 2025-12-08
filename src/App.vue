@@ -194,6 +194,7 @@ details {
   margin-block: 1rem;
   margin-inline: auto;
   image-rendering: crisp-edges;
+  border: 1px solid black;
 }
 
 .download-btn {
