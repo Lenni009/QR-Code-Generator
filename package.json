@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "format": "oxfmt",
     "lint": "oxlint",
-    "lint:fix": "oxlint --fix"
+    "lint:fix": "oxlint --fix",
+    "lint:ci": "oxlint --deny-warnings"
   },
   "dependencies": {
     "@picocss/pico": "^2.1.1",
