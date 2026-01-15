@@ -1,2 +1,29 @@
+stages:
+  - lint
+  - test
+  - build
+  - package
+  - deploy
+
+lint:
+  stage: lint
+  image: node:lts-alpine
+  script:
+    - npm ci
+    - npm run lint:ci
+  only:
+    - merge_requests
+    - main
+
+test-build:
+  image: node:lts-alpine
+  stage: test
+  script:
+    - npm ci
+    - npm run build
+  only:
+    - merge_requests
+    - main
+
 include:
   - local: 'charts/ci-build-deploy.yml'
