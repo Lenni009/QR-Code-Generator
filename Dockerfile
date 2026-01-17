@@ -4,10 +4,6 @@ FROM docker.io/library/node:lts-alpine AS build
 # Set working directory
 WORKDIR /app
 
-# Accept build argument for project url and set it
-ARG PROJECT_URL
-ENV PROJECT_URL=${PROJECT_URL}
-
 # Copy package.json and package-lock.json
 COPY package*.json ./
 RUN npm ci

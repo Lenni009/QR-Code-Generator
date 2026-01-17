@@ -15,7 +15,6 @@ build:
     - |
       docker build \
       --pull \
-      --build-arg "PROJECT_URL=$PROJECT_URL" \
       -t "$CI_REGISTRY_IMAGE:$COMMIT_TAG" \
       --target prod \
       .
