@@ -4,7 +4,8 @@
     "unicorn",
     "typescript",
     "oxc",
-    "vue"
+    "vue",
+    "import"
   ],
   "categories": {},
   "rules": {
