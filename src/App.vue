@@ -1,22 +1,23 @@
 <script setup lang="ts">
-import { useQRCode } from '@vueuse/integrations/useQRCode';
 import { computed, reactive, ref, watchEffect } from 'vue';
-import type { QRCodeToDataURLOptions } from 'qrcode';
 import { refDebounced, syncRefs } from '@vueuse/core';
+import type { QRCodeToDataURLOptions } from 'qrcode';
+import { useQRCode } from '@vueuse/integrations/useQRCode';
 
 const inputText = ref('');
 const backgroundColor = ref('#ffffff');
 const foregroundColor = ref('#000000');
 const isTransparent = ref(false);
 const margin = ref(2);
-const scale = ref(4);
+const scale = ref(4); // oxlint-disable-line no-magic-numbers
 const dimensions = reactive({
   width: 0,
   height: 0,
 });
 
 const qrcode = ref('');
-const qrcodeDebounced = refDebounced(qrcode, 10); // slightly debounced to avoid screen flashes when selecting colour
+const debounceTime = 10; // slightly debounced to avoid screen flashes when selecting colour
+const qrcodeDebounced = refDebounced(qrcode, debounceTime);
 
 const calculatedBackgroundColor = computed(() => (isTransparent.value ? '#0000' : backgroundColor.value)); // #0000 is transparent, the fourth digit is the alpha
 
