@@ -56,12 +56,15 @@ async function updateDimensions(e: Event) {
     <div class="input">
       <article>
         <details
-          class="contrast outline"
           name="qrcode"
-          role="button"
           open
         >
-          <summary>Inhalt</summary>
+          <summary
+            class="contrast outline"
+            role="button"
+          >
+            Inhalt
+          </summary>
           <label>
             <span>URL</span>
             <input
@@ -71,12 +74,13 @@ async function updateDimensions(e: Event) {
           </label>
         </details>
 
-        <details
-          class="contrast outline"
-          name="qrcode"
-          role="button"
-        >
-          <summary>Farben</summary>
+        <details name="qrcode">
+          <summary
+            class="contrast outline"
+            role="button"
+          >
+            Farben
+          </summary>
           <label for="background"> Hintergrund</label>
 
           <label>
@@ -107,12 +111,13 @@ async function updateDimensions(e: Event) {
           </label>
         </details>
 
-        <details
-          class="contrast outline"
-          name="qrcode"
-          role="button"
-        >
-          <summary>Design</summary>
+        <details name="qrcode">
+          <summary
+            class="contrast outline"
+            role="button"
+          >
+            Design
+          </summary>
           <label>
             <span>Größe</span>
             <input
@@ -209,5 +214,9 @@ details {
 .footer {
   text-align: center;
   margin-block-end: 5rem;
+}
+
+.border {
+  border: 1px solid black;
 }
 </style>
