@@ -65,6 +65,7 @@ trigger_deploy:
       -F "variables[UPSTREAM_HELM_ARTIFACT_JOB_NAME]=$HELM_ARTIFACT_JOB_NAME" \
       -F "variables[UPSTREAM_REGISTRY_PATH]=$CI_REGISTRY_IMAGE" \
       "$CI_API_V4_URL/projects/$CI_DEPLOY_REPO_ID/trigger/pipeline"
-    - "echo 'The $CI_PROJECT_NAME can be viewed on: $PROJECT_URL'"
+    - |
+      echo "The $CI_PROJECT_NAME can be viewed on: $PROJECT_URL_PROD"
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
